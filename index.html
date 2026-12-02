@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildPro – Home Repair & New Works</title>
+<meta name="description" content="Book plumbing, electrical, interior, ceiling and painting works at your home.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#5ce1ff;--mint:#7cf5c8;--amber:#ffb347;--pink:#ff5ce1;--deep:#020713;--text:#e6f4ff;--muted:#8fb3d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--deep);overflow-x:hidden;min-height:100vh}
+
+/* ---------- Background layers ---------- */
+.aurora{position:fixed;inset:-20%;z-index:0;filter:blur(90px);opacity:.55;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:55vw;height:55vw;left:5%;top:0;background:#0a4dff}
+.aurora span:nth-child(2){width:45vw;height:45vw;right:0;top:20%;background:#00c2ff;animation-duration:28s}
+.aurora span:nth-child(3){width:40vw;height:40vw;left:30%;bottom:-5%;background:#7a2cff;animation-duration:34s}
+.aurora span:nth-child(4){width:25vw;height:25vw;right:20%;bottom:10%;background:#ff8a00;opacity:.6;animation-duration:26s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(2,7,19,.85) 100%)}
+
+/* ---------- Layout ---------- */
+.wrap{position:relative;z-index:3;max-width:1150px;margin:0 auto;padding:40px 20px 50px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:100vh}
+.brand{font-family:Orbitron,sans-serif;letter-spacing:4px;color:var(--cyan);font-size:13px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,58px);line-height:1.05;margin:16px 0}
+h1 .l{display:block;background:linear-gradient(90deg,#fff 0%,var(--cyan) 60%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(92,225,255,.35))}
+h1 .l:nth-child(2){background:linear-gradient(90deg,var(--cyan),#a98bff);-webkit-background-clip:text;background-clip:text}
+h1 .l:nth-child(3){background:linear-gradient(90deg,var(--amber),#ff6b9a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,179,71,.35))}
+.tagline{color:var(--muted);font-size:17px;line-height:1.65;max-width:470px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid rgba(92,225,255,.35);background:rgba(10,30,70,.45);backdrop-filter:blur(6px);padding:9px 15px;border-radius:30px;font-size:14px;animation:float 4s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.6s}.chip:nth-child(3){animation-delay:1.2s}.chip:nth-child(4){animation-delay:1.8s}.chip:nth-child(5){animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0);box-shadow:0 0 0 rgba(92,225,255,0)}50%{transform:translateY(-5px);box-shadow:0 0 18px rgba(92,225,255,.35)}}
+
+/* ---------- Form panel ---------- */
+.panel{position:relative}
+.panel h2{font-family:Orbitron,sans-serif;font-size:21px;margin-bottom:6px;color:#fff;letter-spacing:1px}
+.panel .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+form{display:flex;flex-direction:column;gap:14px}
+
+/* Each row = its own glowing pill */
+.field{--g:var(--cyan);position:relative;display:flex;align-items:center;gap:12px;padding:4px 6px 4px 16px;border-radius:16px;background:rgba(6,18,44,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(92,225,255,.18);box-shadow:0 0 0 rgba(0,0,0,0);transition:transform .2s,box-shadow .25s,border-color .25s;animation:rise .6s both}
+.field.tall{align-items:flex-start;padding-top:12px}
+.field::before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 60%,var(--g) 75%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;opacity:.75;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.field:hover{transform:translateY(-2px);box-shadow:0 0 22px color-mix(in srgb,var(--g) 35%,transparent)}
+.field:focus-within{border-color:var(--g);box-shadow:0 0 28px color-mix(in srgb,var(--g) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--g) 15%,transparent)}
+.field:focus-within::before{opacity:1;animation-duration:2s}
+.field .ic{font-size:18px;width:26px;text-align:center;filter:drop-shadow(0 0 6px var(--g));flex-shrink:0}
+.field input,.field select,.field textarea{flex:1;border:none;background:transparent;color:var(--text);font:inherit;font-size:15px;padding:13px 10px 13px 0;outline:none;min-width:0}
+.field textarea{min-height:64px;resize:vertical;padding-top:2px}
+.field select option{background:#0a1f44}
+.field input::placeholder,.field textarea::placeholder{color:#7e9cc2}
+.field input[type=date]{color-scheme:dark}
+.f1{--g:#5ce1ff;animation-delay:.05s}.f2{--g:#7cf5c8;animation-delay:.12s}.f3{--g:#a98bff;animation-delay:.19s}
+.f4{--g:#ffb347;animation-delay:.26s}.f5{--g:#ff6b9a;animation-delay:.33s}.f6{--g:#5ce1ff;animation-delay:.40s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.field.err{--g:#ff4d6d;border-color:#ff4d6d;box-shadow:0 0 22px rgba(255,77,109,.5)}
+
+.loc-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:16px;border:1px dashed var(--amber);background:rgba(255,179,71,.07);color:var(--amber);font:inherit;font-size:14px;cursor:pointer;transition:.25s;animation:rise .6s .47s both}
+.loc-btn:hover{box-shadow:0 0 20px rgba(255,179,71,.4)}
+.loc-btn.ok{border-style:solid;border-color:#5cff9d;color:#5cff9d;background:rgba(92,255,157,.08);box-shadow:0 0 18px rgba(92,255,157,.35)}
+
+.submit{position:relative;margin-top:4px;padding:17px;border:none;border-radius:16px;font-family:Orbitron,sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;color:#02101f;background:linear-gradient(90deg,var(--cyan),var(--mint),var(--cyan));background-size:200% 100%;cursor:pointer;box-shadow:0 0 30px rgba(92,225,255,.55),0 0 60px rgba(124,245,200,.25);animation:shine 3s linear infinite,rise .6s .54s both;overflow:hidden}
+.submit::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 2.8s ease-in-out infinite}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+.submit:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(92,225,255,.8),0 0 80px rgba(124,245,200,.4)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;z-index:10;padding:14px 22px;border-radius:14px;background:rgba(6,30,40,.9);border:1px solid #5cff9d;color:#5cff9d;font-size:14px;box-shadow:0 0 26px rgba(92,255,157,.45);transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{border-color:#ff4d6d;color:#ff8fa3;box-shadow:0 0 26px rgba(255,77,109,.45)}
+.submit:disabled{opacity:.6;cursor:wait;animation:none}
+.note{font-size:12px;color:var(--muted);text-align:center}
+footer{position:relative;z-index:3;text-align:center;color:var(--muted);font-size:13px;padding-bottom:24px}
+
+@media(max-width:880px){.wrap{grid-template-columns:1fr;gap:34px;padding-top:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><span></span><span></span><span></span><span></span></div>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<main class="wrap">
+  <section>
+    <div class="brand"><span class="dot"></span>BuildPro Home Services</div>
+    <h1><span class="l">Repair.</span><span class="l">Renovate.</span><span class="l">Rebuild.</span></h1>
+    <p class="tagline">From fixing leaks and wiring to brand-new interiors, ceilings and painting, we handle every home job, big or small.</p>
+    <div class="chips">
+      <span class="chip">🚰 Plumbing</span>
+      <span class="chip">⚡ Electrical</span>
+      <span class="chip">🛋️ Interior</span>
+      <span class="chip">🏠 Ceiling</span>
+      <span class="chip">🎨 Painting</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>BOOK A SERVICE</h2>
+    <p class="sub">Fill in the details and our team will call you back shortly.</p>
+    <form id="bookingForm" novalidate>
+      <input id="company" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <label class="field f1"><span class="ic">👤</span><input id="name" required maxlength="80" placeholder="Full name *" autocomplete="name"></label>
+      <label class="field f2"><span class="ic">📞</span><input id="phone" type="tel" inputmode="numeric" maxlength="13" required placeholder="10-digit mobile number *" autocomplete="tel"></label>
+      <label class="field f3"><span class="ic">🛠️</span>
+        <select id="service" required>
+          <option value="">Select service type *</option>
+          <option>Plumbing</option><option>Electrical</option><option>Interior work</option>
+          <option>Ceiling work</option><option>Painting</option><option>Other / Multiple</option>
+        </select>
+      </label>
+      <label class="field tall f4"><span class="ic">🏡</span><textarea id="address" required maxlength="300" placeholder="Address: house no, street, area, city *" autocomplete="street-address"></textarea></label>
+      <label class="field tall f5"><span class="ic">📝</span><textarea id="work" required maxlength="600" placeholder="Describe the repair or new work needed *"></textarea></label>
+      <label class="field f6"><span class="ic">📅</span><input id="date" type="date" title="Preferred date (optional)"></label>
+
+      <button type="button" class="loc-btn" id="locBtn">📍 Share my current location (optional)</button>
+      <button type="submit" class="submit" id="submitBtn">SUBMIT</button>
+      <p class="note">🔒 Your details are sent securely and used only to contact you about this booking.</p>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<footer>© BuildPro Home Services</footer>
+
+<script>
+/* ========= CONFIGURE HERE =========
+   Paste your Google Apps Script web app URL below.
+   It looks like: https://script.google.com/macros/s/XXXX/exec */
+const BOOKING_URL = "https://script.google.com/macros/s/AKfycbzFLr1tHSse_U_4ou-lfvcHUO3YOLpvYDPXvADCUfQAhMBzR-19V-tmnJrH4-aignfROw/exec";
+/* ================================== */
+
+const loadedAt = Date.now();
+let mapLink = "";
+
+document.getElementById("locBtn").addEventListener("click", function () {
+  const btn = this;
+  if (!navigator.geolocation) { btn.textContent = "Location not supported"; return; }
+  btn.textContent = "Getting location…";
+  navigator.geolocation.getCurrentPosition(
+    p => { mapLink = `https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`; btn.textContent = "✅ Location added"; btn.classList.add("ok"); },
+    () => { btn.textContent = "Couldn't get location. Tap to try again"; }
+  );
+});
+
+document.querySelectorAll(".field input,.field select,.field textarea").forEach(el =>
+  el.addEventListener("input", () => el.closest(".field").classList.remove("err")));
+
+document.getElementById("bookingForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const form = this, btn = document.getElementById("submitBtn");
+  const v = id => document.getElementById(id).value.trim();
+
+  // Basic checks in the browser (the server checks again)
+  let first = null;
+  const mark = id => { document.getElementById(id).closest(".field").classList.add("err"); first = first || id; };
+  ["name", "service", "address", "work"].forEach(id => { if (!v(id)) mark(id); });
+  const phone = v("phone").replace(/[\s-]/g, "");
+  if (!/^(\+?91)?[6-9]\d{9}$/.test(phone)) mark("phone");
+  if (first) { document.getElementById(first).focus(); showToast("Please fill in the highlighted fields.", true); return; }
+
+  if (BOOKING_URL.includes("PASTE")) { showToast("Booking service not set up yet.", true); return; }
+
+  btn.disabled = true; btn.textContent = "SENDING…";
+  try {
+    const res = await fetch(BOOKING_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // simple request, no CORS preflight
+      body: JSON.stringify({
+        name: v("name"), phone, service: v("service"), address: v("address"),
+        work: v("work"), date: v("date"), location: mapLink,
+        hp: document.getElementById("company").value,            // hidden spam trap
+        t: Date.now() - loadedAt                                  // time spent on page
+      })
+    });
+    const out = await res.json();
+    if (out.ok) {
+      showToast("✅ Booking received! We'll call you soon.");
+      form.reset(); mapLink = "";
+      const lb = document.getElementById("locBtn"); lb.classList.remove("ok"); lb.textContent = "📍 Share my current location (optional)";
+    } else {
+      showToast(out.error || "Something went wrong. Please try again.", true);
+    }
+  } catch (err) {
+    showToast("Network error. Please check your internet and try again.", true);
+  } finally {
+    btn.disabled = false; btn.textContent = "SUBMIT";
+  }
+});
+
+function showToast(text, bad){
+  const t = document.getElementById("toast");
+  t.textContent = text; t.classList.toggle("bad", !!bad); t.classList.add("show");
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove("show"), 4500);
+}
+
+/* ===== Background: perspective grid floor + 3D wireframe house + floating tool sparks ===== */
+const c = document.getElementById("scene"), x = c.getContext("2d");
+let W, H, t = 0, mx = 0, my = 0;
+function size(){ const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0); }
+addEventListener("resize", size); size();
+addEventListener("pointermove", e => { mx = (e.clientX/W - .5); my = (e.clientY/H - .5); });
+
+// 3D house: vertices (x,y,z) and edges with colour
+const V = [[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1],[-1,1.2,-1],[1,1.2,-1],[1,1.2,1],[-1,1.2,1],[0,2,-1],[0,2,1],
+           [-.35,0,1],[.15,0,1],[.15,.75,1],[-.35,.75,1],[.4,.5,1],[.8,.5,1],[.8,.9,1],[.4,.9,1]];
+const E = [[0,1,'c'],[1,2,'c'],[2,3,'c'],[3,0,'c'],[4,5,'c'],[5,6,'c'],[6,7,'c'],[7,4,'c'],[0,4,'c'],[1,5,'c'],[2,6,'c'],[3,7,'c'],
+           [4,8,'v'],[5,8,'v'],[7,9,'v'],[6,9,'v'],[8,9,'v'],
+           [10,13,'a'],[13,12,'a'],[12,11,'a'],[14,15,'m'],[15,16,'m'],[16,17,'m'],[17,14,'m']];
+const COL = {c:"#5ce1ff", v:"#a98bff", a:"#ffb347", m:"#7cf5c8"};
+
+const ICONS = ["🔧","⚡","🎨","🔨","🚰","💡","🪚","📐"];
+const sparks = Array.from({length:22}, () => ({x:Math.random(), y:Math.random(), s:.2+Math.random()*.6, r:Math.random()*6.28, i:ICONS[Math.floor(Math.random()*ICONS.length)], z:.4+Math.random()*.8}));
+
+function proj(p, ang, cx, cy, sc){
+  const cs = Math.cos(ang), sn = Math.sin(ang);
+  let X = p[0]*cs - p[2]*sn, Z = p[0]*sn + p[2]*cs, Y = p[1] - .9;
+  const tilt = .32 + my*.2, ct = Math.cos(tilt), st = Math.sin(tilt);
+  const Y2 = Y*ct - Z*st, Z2 = Y*st + Z*ct + 5;
+  return [cx + X*sc/Z2*5, cy - Y2*sc/Z2*5];
+}
+
+function frame(){
+  t++;
+  x.clearRect(0,0,W,H);
+  const isMobile = W < 880;
+  const cx = isMobile ? W*.5 : W*.28, cy = isMobile ? H*.32 : H*.72;
+
+  // perspective grid floor
+  const hz = H*.62, vp = W*.5 + mx*60;
+  x.lineWidth = 1;
+  for(let i=-22;i<=22;i++){
+    x.strokeStyle = `rgba(92,225,255,${.05 + .06*(1-Math.abs(i)/22)})`;
+    x.beginPath(); x.moveTo(vp, hz); x.lineTo(vp + i*W*.12, H+40); x.stroke();
+  }
+  for(let k=0;k<16;k++){
+    const f = ((k + (t*.01)%1) / 16), y = hz + (H-hz+40)*f*f;
+    x.strokeStyle = `rgba(92,225,255,${.04 + .16*f})`;
+    x.beginPath(); x.moveTo(0,y); x.lineTo(W,y); x.stroke();
+  }
+  // horizon glow
+  const hg = x.createLinearGradient(0,hz-40,0,hz+40);
+  hg.addColorStop(0,"rgba(92,225,255,0)"); hg.addColorStop(.5,"rgba(92,225,255,.18)"); hg.addColorStop(1,"rgba(92,225,255,0)");
+  x.fillStyle = hg; x.fillRect(0,hz-40,W,80);
+
+  // rotating holographic house
+  const ang = t*.006 + mx*.6, sc = Math.min(W,H)*(isMobile?.18:.22);
+  const P = V.map(p => proj(p, ang, cx, cy, sc));
+  const build = Math.min(1, (t % 1200) / 500);
+  x.globalCompositeOperation = "lighter";
+  E.forEach((e,i) => {
+    const k = Math.max(0, Math.min(1, build*E.length - i));
+    if(!k) return;
+    const [a,b] = [P[e[0]], P[e[1]]], col = COL[e[2]];
+    x.strokeStyle = col; x.shadowColor = col; x.shadowBlur = 14; x.lineWidth = 1.8;
+    x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k); x.stroke();
+  });
+  // vertex nodes
+  P.slice(0,10).forEach(p => { x.fillStyle = "#fff"; x.shadowColor = "#5ce1ff"; x.shadowBlur = 10; x.beginPath(); x.arc(p[0],p[1],2.2,0,6.28); x.fill(); });
+  // scan ring under house
+  const ring = (t*.02)%1;
+  x.shadowBlur = 0; x.strokeStyle = `rgba(124,245,200,${.6*(1-ring)})`; x.lineWidth = 2;
+  x.beginPath(); x.ellipse(cx, proj([0,0,0],0,cx,cy,sc)[1], sc*.9*(.3+ring), sc*.25*(.3+ring), 0, 0, 6.28); x.stroke();
+  x.globalCompositeOperation = "source-over";
+
+  // floating tool sparks rising
+  x.shadowBlur = 0;
+  sparks.forEach(s => {
+    s.y -= .0006*s.z; s.r += .004;
+    if(s.y < -.05){ s.y = 1.05; s.x = Math.random(); }
+    const px = s.x*W + Math.sin(s.r)*20 + mx*30*s.z, py = s.y*H + my*20*s.z;
+    x.globalAlpha = .18 + .3*s.s;
+    x.font = `${12 + 16*s.z}px serif`;
+    x.fillText(s.i, px, py);
+  });
+  x.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
